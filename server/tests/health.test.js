@@ -18,6 +18,7 @@ describe('GET /api/v1/health', () => {
         service: 'flowforge-server',
         version: expect.any(String),
         environment: expect.any(String),
+        database: expect.any(String),
         uptimeSeconds: expect.any(Number),
         timestamp: expect.any(String),
       },
