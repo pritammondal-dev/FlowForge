@@ -51,6 +51,7 @@ describe('Centralized error handling and env validation', () => {
   it('masks unexpected error messages in production', async () => {
     const originalEnv = process.env.NODE_ENV;
     process.env.NODE_ENV = 'production';
+    const consoleErrorSpy = jest.spyOn(console, 'error').mockImplementation(() => {});
 
     try {
       const app = express();
@@ -69,7 +70,9 @@ describe('Centralized error handling and env validation', () => {
           message: 'Internal server error',
         },
       });
+      expect(consoleErrorSpy).toHaveBeenCalledWith('[Error]', 'sensitive internal detail');
     } finally {
+      consoleErrorSpy.mockRestore();
       process.env.NODE_ENV = originalEnv;
     }
   });

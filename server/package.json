@@ -12,6 +12,7 @@
     "format": "prettier --write \"src/**/*.js\" \"tests/**/*.js\"",
     "format:check": "prettier --check \"src/**/*.js\" \"tests/**/*.js\"",
     "test": "jest --runInBand",
+    "test:integration": "node --test tests/database.integration.test.js",
     "test:watch": "jest --watch"
   },
   "private": true,

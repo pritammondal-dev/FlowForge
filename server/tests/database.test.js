@@ -94,7 +94,7 @@ describe('Database configuration, connection, and migrations', () => {
       try {
         for (const Model of Object.values(models)) {
           jest.spyOn(Model, 'createCollection').mockResolvedValue({});
-          jest.spyOn(Model, 'syncIndexes').mockResolvedValue([]);
+          jest.spyOn(Model, 'createIndexes').mockResolvedValue([]);
         }
 
         const firstRun = await runMigrations();

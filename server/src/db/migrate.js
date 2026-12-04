@@ -9,18 +9,18 @@ const MIGRATION_COLLECTION = 'schema_migrations';
 const migrations = [
   {
     id: '001_initial_collections_and_indexes',
-    description: 'Create core collections and synchronize schema indexes',
+    description: 'Create core collections and ensure declared schema indexes exist',
     async up() {
       const modelList = Object.values(models);
       const results = [];
 
       for (const Model of modelList) {
         await Model.createCollection();
-        const dropped = await Model.syncIndexes();
+        await Model.createIndexes();
         results.push({
           model: Model.modelName,
           collection: Model.collection.collectionName,
-          droppedIndexes: dropped,
+          indexesEnsured: true,
         });
       }
 
